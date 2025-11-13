@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
@@ -32,7 +34,7 @@ class _HomeState extends State<Home> {
                 Student tmp = Student(
                   q.id,
                   q.get('name'),
-                  q.get('rollNumber'),
+                  int.parse(q.get('rollNumber').toString()),
                   q.get('course'),
                 );
                 data.add(tmp);
@@ -73,10 +75,10 @@ class _HomeState extends State<Home> {
 }
 
 class Student {
-  final id;
-  final name;
-  final rollNumber;
-  final course;
+  final String id;
+  final String name;
+  final int rollNumber;
+  final String course;
 
   Student(this.id, this.name, this.rollNumber, this.course);
 }
